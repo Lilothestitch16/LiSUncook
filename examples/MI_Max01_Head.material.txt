@@ -1,0 +1,287 @@
+/Game/Char/Max/MI_Max01_Head  (MaterialInstanceConstant)
+==============================================================================
+Parent: Material'/Game/SirenBaseMaterials/Character/MM_SkinWithWrinkles_Hero.MM_SkinWithWrinkles_Hero'
+
+Shader map: Compiling MM_SkinWithWrinkles_Hero: Platform=PCD3D_SM5, Usage=LightingModel=MSM_PreintegratedSkin, BlendMode=BLEND_Opaque, SpecialEngine=0, TwoSided=0, TSNormal=1, Masked=0, Distorted=0, WritesEveryPixel=1, ModifiesMeshPosition=0, Usage={bUsedWithSkeletalMesh,bUsedWithStaticLighting,bUsedWithMorphTargets}, StaticSwitch'Enable Texture Adj. on BC2-1'=False, StaticSwitch'Use Roughness Map2-1'=True, StaticSwitch'Use SSValue Map2-1'=True, StaticSwitch'Use Specular Map2-1'=True, StaticSwitch'Use AO Map2-1'=True, StaticSwitch'Enable Crying2-1'=True, StaticSwitch'Enable Face Overlay2-1'=False, StaticMaterialLayers=
+
+-- Settings ----------------------------------------------------------------
+  Parent                                   Material'/Game/SirenBaseMaterials/Character/MM_SkinWithWrinkles_Hero.MM_SkinWithWrinkles_Hero'
+  bHasStaticPermutationResource            True
+  bOverrideSubsurfaceProfile               True
+  SubsurfaceProfile                        SubsurfaceProfile'/Game/SirenBaseMaterials/DefaultProfiles/SSP_Max.SSP_Max'
+
+-- Material outputs (wiring that survived cooking) -------------------------
+  (none: material instance or fully stripped)
+
+-- Instance overrides ------------------------------------------------------
+  Scalar     "Brow_Lowerer_L_NM"                = 0.0
+  Scalar     "Brow_Lowerer_R_NM"                = 0.0
+  Scalar     "Cheek_Raiser_L_NM"                = 0.0
+  Scalar     "Cheek_Raiser_R_NM"                = 0.0
+  Scalar     "Chin_Raiser_NM"                   = 0.0
+  Scalar     "Dimpler_L_NM"                     = 0.0
+  Scalar     "Dimpler_R_NM"                     = 0.0
+  Scalar     "Inner_Brow_Raiser_L_NM"           = 0.0
+  Scalar     "Inner_Brow_Raiser_R_NM"           = 0.0
+  Scalar     "Lip_Corner_Depressor_L_NM"        = 0.0
+  Scalar     "Lip_Corner_Depressor_R_NM"        = 0.0
+  Scalar     "Lip_Corner_Puller_L_NM"           = 0.0
+  Scalar     "Lip_Corner_Puller_R_NM"           = 0.0
+  Scalar     "Lip_Stretcher_L_NM"               = 0.0
+  Scalar     "Lip_Stretcher_R_NM"               = 0.0
+  Scalar     "Lower_LIp_Depressor_L_NM"         = 0.0
+  Scalar     "Lower_LIp_Depressor_R_NM"         = 0.0
+  Scalar     "Nose_Wrinkler_L_NM"               = 0.0
+  Scalar     "Nose_Wrinkler_R_NM"               = 0.0
+  Scalar     "Outer_Brow_Raiser_L_NM"           = 0.0
+  Scalar     "Outer_Brow_Raiser_R_NM"           = 0.0
+  Scalar     "Uppr_Lip_Raiser_L_NM"             = 0.0
+  Scalar     "Uppr_Lip_Raiser_R_NM"             = 0.0
+  Scalar     "Base Color Fresnel Falloff Power" = 1.0
+  Scalar     "Base Color Lighter Power"         = 1.0
+  Scalar     "Base Color Lighter Scale"         = 1.0
+  Scalar     "SSValue"                          = 1.0
+  Scalar     "Flush Weight"                     = 0.0
+  Scalar     "Flush Intensity"                  = 1.5
+  Scalar     "Tear Normal Weight"               = 1.0
+  Scalar     "Tear Weight"                      = 0.0
+  Scalar     "Tear Fresnel Brightness"          = 1.0
+  Scalar     "Tear Normal Strength"             = 1.0
+  Scalar     "Tear Scroll Speed"                = 0.10000000149011612
+  Scalar     "Tear Time Dilation"               = 0.012500000186264515
+  Scalar     "RefractionDepthBias"              = 0.0
+  Vector     "Skin Color Tint"                  = {'R': 0.8999999761581421, 'G': 0.8088340163230896, 'B': 0.7724859714508057, 'A': 1.0}
+  Vector     "Flush Color"                      = {'R': 0.46875, 'G': 0.0, 'B': 0.030083000659942627, 'A': 1.0}
+  Vector     "SubSUrfaceColor"                  = {'R': 0.0, 'G': 0.0, 'B': 0.0, 'A': 1.0}
+  Texture    "AO Map"                           = Texture2D'/Game/Char/Max/Tex/Max01/T_Max01_Head_AO.T_Max01_Head_AO'
+  Texture    "Base Normal Map"                  = Texture2D'/Game/Char/Max/Tex/Max01/T_Max01_Head_N.T_Max01_Head_N'
+  Texture    "WM0 Map"                          = Texture2D'/Game/SirenBaseMaterials/DefaultTextures/TX_Black_RGBA.TX_Black_RGBA'
+  Texture    "WM1 Map"                          = Texture2D'/Game/Char/Max/Tex/Max01/T_Max01_Head_WM1_M_Siren.T_Max01_Head_WM1_M_Siren'
+  Texture    "WM2 Map"                          = Texture2D'/Game/Char/Max/Tex/Max01/T_Max01_Head_WM2_M_Siren.T_Max01_Head_WM2_M_Siren'
+  Texture    "Wrinkle NM0 Map"                  = Texture2D'/Game/Char/Max/Tex/Max01/T_Max01_Head_Wrinkles0_N.T_Max01_Head_Wrinkles0_N'
+  Texture    "Base Color Map"                   = Texture2D'/Game/Char/Max/Tex/Max01/T_Max01_Head_BC.T_Max01_Head_BC'
+  Texture    "Skin Fresnel Mask"                = Texture2D'/Game/Char/Max/Tex/Max01/T_Max01_Head_F.T_Max01_Head_F'
+  Texture    "Spec/Rough/SS Mask Map"           = Texture2D'/Game/Char/Max/Tex/Max01/T_Max01_Head_M.T_Max01_Head_M'
+  Texture    "Tear Mask Map"                    = Texture2D'/Game/Char/Max/Tex/Max01/T_Max01_Cry_M.T_Max01_Cry_M'
+  Texture    "Tear Normal Map"                  = Texture2D'/Game/Char/Max/Tex/Max01/T_Max01_Cry_N.T_Max01_Cry_N'
+  Switch     "Use AO Map"                       = True (override=True)
+  Switch     "Enable Texture Adj. on BC"        = False (override=True)
+  Switch     "Use Roughness Map"                = True (override=True)
+  Switch     "Use Specular Map"                 = True (override=True)
+  Switch     "Use SSValue Map"                  = True (override=True)
+  Switch     "Enable Crying"                    = True (override=True)
+
+-- Material uniform buffer (cbuffer 'Material' in the shaders) --------------
+  Material[0]      VectorExpressions[0] = VectorParam("SelectionColor")
+  Material[1]      VectorExpressions[1] = float4(ScalarParam("Uppr_Lip_Raiser_R_NM"), ScalarParam("Lip_Corner_Puller_R_NM"))
+  Material[2]      VectorExpressions[2] = float4(float4(ScalarParam("Uppr_Lip_Raiser_R_NM"), ScalarParam("Lip_Corner_Puller_R_NM")), ScalarParam("Lip_Stretcher_R_NM"))
+  Material[3]      VectorExpressions[3] = float4(ScalarParam("Uppr_Lip_Raiser_L_NM"), ScalarParam("Lip_Corner_Puller_L_NM"))
+  Material[4]      VectorExpressions[4] = float4(float4(ScalarParam("Uppr_Lip_Raiser_L_NM"), ScalarParam("Lip_Corner_Puller_L_NM")), ScalarParam("Lip_Stretcher_L_NM"))
+  Material[5]      VectorExpressions[5] = float4(float4(float4(ScalarParam("Uppr_Lip_Raiser_L_NM"), ScalarParam("Lip_Corner_Puller_L_NM")), ScalarParam("Lip_Stretcher_L_NM")), ScalarParam("Dimpler_L_NM"))
+  Material[6]      VectorExpressions[6] = float4(float4(float4(ScalarParam("Uppr_Lip_Raiser_R_NM"), ScalarParam("Lip_Corner_Puller_R_NM")), ScalarParam("Lip_Stretcher_R_NM")), ScalarParam("Dimpler_R_NM"))
+  Material[7]      VectorExpressions[7] = float4(ScalarParam("Lip_Corner_Depressor_R_NM"), ScalarParam("Outer_Brow_Raiser_R_NM"))
+  Material[8]      VectorExpressions[8] = float4(float4(ScalarParam("Lip_Corner_Depressor_R_NM"), ScalarParam("Outer_Brow_Raiser_R_NM")), ScalarParam("Inner_Brow_Raiser_R_NM"))
+  Material[9]      VectorExpressions[9] = float4(ScalarParam("Lip_Corner_Depressor_L_NM"), ScalarParam("Outer_Brow_Raiser_L_NM"))
+  Material[10]      VectorExpressions[10] = float4(float4(ScalarParam("Lip_Corner_Depressor_L_NM"), ScalarParam("Outer_Brow_Raiser_L_NM")), ScalarParam("Inner_Brow_Raiser_L_NM"))
+  Material[11]      VectorExpressions[11] = float4(float4(float4(ScalarParam("Lip_Corner_Depressor_L_NM"), ScalarParam("Outer_Brow_Raiser_L_NM")), ScalarParam("Inner_Brow_Raiser_L_NM")), ScalarParam("Lower_LIp_Depressor_L_NM"))
+  Material[12]      VectorExpressions[12] = float4(float4(float4(ScalarParam("Lip_Corner_Depressor_R_NM"), ScalarParam("Outer_Brow_Raiser_R_NM")), ScalarParam("Inner_Brow_Raiser_R_NM")), ScalarParam("Lower_LIp_Depressor_R_NM"))
+  Material[13]      VectorExpressions[13] = float4(ScalarParam("Brow_Lowerer_R_NM"), ScalarParam("Cheek_Raiser_R_NM"))
+  Material[14]      VectorExpressions[14] = float4(ScalarParam("Brow_Lowerer_L_NM"), ScalarParam("Cheek_Raiser_L_NM"))
+  Material[15]      VectorExpressions[15] = float4(float4(ScalarParam("Brow_Lowerer_L_NM"), ScalarParam("Cheek_Raiser_L_NM")), ScalarParam("Nose_Wrinkler_L_NM"))
+  Material[16]      VectorExpressions[16] = float4(float4(ScalarParam("Brow_Lowerer_R_NM"), ScalarParam("Cheek_Raiser_R_NM")), ScalarParam("Nose_Wrinkler_R_NM"))
+  Material[17]      VectorExpressions[17] = VectorParam("SelectionColor").rgb
+  Material[18]      VectorExpressions[18] = (float3(0.0, 0.0, 0.0) + VectorParam("SelectionColor").rgb)
+  Material[19]      VectorExpressions[19] = VectorParam("Skin Color Tint")
+  Material[20]      VectorExpressions[20] = VectorParam("Skin Color Tint").rgb
+  Material[21]      VectorExpressions[21] = VectorParam("Flush Color")
+  Material[22]      VectorExpressions[22] = VectorParam("Flush Color").rgb
+  Material[23]      VectorExpressions[23] = (ScalarParam("Flush Intensity") * VectorParam("Flush Color").rgb)
+  Material[24]      VectorExpressions[24] = VectorParam("SubSUrfaceColor")
+  Material[25]      VectorExpressions[25] = VectorParam("SubSUrfaceColor").rgb
+  Material[26].x    ScalarExpressions[0] = ScalarParam("NormalFlatten")
+  Material[26].y    ScalarExpressions[1] = ScalarParam("Lip_Corner_Puller_R_NM")
+  Material[26].z    ScalarExpressions[2] = ScalarParam("Uppr_Lip_Raiser_R_NM")
+  Material[26].w    ScalarExpressions[3] = ScalarParam("Lip_Stretcher_R_NM")
+  Material[27].x    ScalarExpressions[4] = ScalarParam("Dimpler_R_NM")
+  Material[27].y    ScalarExpressions[5] = ScalarParam("Lip_Corner_Puller_L_NM")
+  Material[27].z    ScalarExpressions[6] = ScalarParam("Uppr_Lip_Raiser_L_NM")
+  Material[27].w    ScalarExpressions[7] = ScalarParam("Lip_Stretcher_L_NM")
+  Material[28].x    ScalarExpressions[8] = ScalarParam("Dimpler_L_NM")
+  Material[28].y    ScalarExpressions[9] = ScalarParam("Outer_Brow_Raiser_R_NM")
+  Material[28].z    ScalarExpressions[10] = ScalarParam("Lip_Corner_Depressor_R_NM")
+  Material[28].w    ScalarExpressions[11] = ScalarParam("Inner_Brow_Raiser_R_NM")
+  Material[29].x    ScalarExpressions[12] = ScalarParam("Lower_LIp_Depressor_R_NM")
+  Material[29].y    ScalarExpressions[13] = ScalarParam("Outer_Brow_Raiser_L_NM")
+  Material[29].z    ScalarExpressions[14] = ScalarParam("Lip_Corner_Depressor_L_NM")
+  Material[29].w    ScalarExpressions[15] = ScalarParam("Inner_Brow_Raiser_L_NM")
+  Material[30].x    ScalarExpressions[16] = ScalarParam("Lower_LIp_Depressor_L_NM")
+  Material[30].y    ScalarExpressions[17] = ScalarParam("Cheek_Raiser_R_NM")
+  Material[30].z    ScalarExpressions[18] = ScalarParam("Brow_Lowerer_R_NM")
+  Material[30].w    ScalarExpressions[19] = ScalarParam("Nose_Wrinkler_R_NM")
+  Material[31].x    ScalarExpressions[20] = ScalarParam("Cheek_Raiser_L_NM")
+  Material[31].y    ScalarExpressions[21] = ScalarParam("Brow_Lowerer_L_NM")
+  Material[31].z    ScalarExpressions[22] = ScalarParam("Nose_Wrinkler_L_NM")
+  Material[31].w    ScalarExpressions[23] = ScalarParam("Chin_Raiser_NM")
+  Material[32].x    ScalarExpressions[24] = ScalarParam("Tear Normal Strength")
+  Material[32].y    ScalarExpressions[25] = (1.0 - ScalarParam("Tear Normal Strength"))
+  Material[32].z    ScalarExpressions[26] = ScalarParam("Tear Weight")
+  Material[32].w    ScalarExpressions[27] = ScalarParam("Tear Scroll Speed")
+  Material[33].x    ScalarExpressions[28] = ScalarParam("Tear Time Dilation")
+  Material[33].y    ScalarExpressions[29] = ScalarParam("Tear Normal Weight")
+  Material[33].z    ScalarExpressions[30] = ScalarParam("Base Color Lighter Power")
+  Material[33].w    ScalarExpressions[31] = ScalarParam("Base Color Lighter Scale")
+  Material[34].x    ScalarExpressions[32] = ScalarParam("Base Color Fresnel Falloff Power")
+  Material[34].y    ScalarExpressions[33] = ScalarParam("Flush Intensity")
+  Material[34].z    ScalarExpressions[34] = ScalarParam("Flush Weight")
+  Material[34].w    ScalarExpressions[35] = saturate(ScalarParam("Flush Weight"))
+  Material[35].x    ScalarExpressions[36] = ScalarParam("Tear Fresnel Brightness")
+  Material[35].y    ScalarExpressions[37] = ScalarParam("__SubsurfaceProfile")
+  Material[35].z    ScalarExpressions[38] = ScalarParam("Hair AO Power")
+  Material[35].w    ScalarExpressions[39] = ScalarParam("Hair AO Scale")
+
+-- Material textures / samplers (resource index -> member) -----------------
+  res 0   Material.Texture2D_0 (Texture[5] "Base Normal Map")
+  res 1   Material.Texture2D_0Sampler (Texture[5] "Base Normal Map")
+  res 2   Material.Texture2D_1 (Texture[5] "Wrinkle NM0 Map")
+  res 3   Material.Texture2D_1Sampler (Texture[5] "Wrinkle NM0 Map")
+  res 4   Material.Texture2D_2 (Texture[4] "WM0 Map")
+  res 5   Material.Texture2D_2Sampler (Texture[4] "WM0 Map")
+  res 6   Material.Texture2D_3 (Texture[7] "WM1 Map")
+  res 7   Material.Texture2D_3Sampler (Texture[7] "WM1 Map")
+  res 8   Material.Texture2D_4 (Texture[8] "WM2 Map")
+  res 9   Material.Texture2D_4Sampler (Texture[8] "WM2 Map")
+  res 10  Material.Texture2D_5 (Texture[9] "Tear Normal Map")
+  res 11  Material.Texture2D_5Sampler (Texture[9] "Tear Normal Map")
+  res 12  Material.Texture2D_6 (Texture[10] "Tear Mask Map")
+  res 13  Material.Texture2D_6Sampler (Texture[10] "Tear Mask Map")
+  res 14  Material.Texture2D_7 (Texture[11])
+  res 15  Material.Texture2D_7Sampler (Texture[11])
+  res 16  Material.Texture2D_8 (Texture[0] "Base Color Map")
+  res 17  Material.Texture2D_8Sampler (Texture[0] "Base Color Map")
+  res 18  Material.Texture2D_9 (Texture[1] "Skin Fresnel Mask")
+  res 19  Material.Texture2D_9Sampler (Texture[1] "Skin Fresnel Mask")
+  res 20  Material.Texture2D_10 (Texture[2] "Spec/Rough/SS Mask Map")
+  res 21  Material.Texture2D_10Sampler (Texture[2] "Spec/Rough/SS Mask Map")
+  res 22  Material.Texture2D_11 (Texture[1] "AO Map")
+  res 23  Material.Texture2D_11Sampler (Texture[1] "AO Map")
+  res 24  Material.Wrap_WorldGroupSettings
+  res 25  Material.Clamp_WorldGroupSettings
+
+-- Shaders (resource 0: 104) ----------------------------------------------
+    0  Compute  (material shader)                    Flush Color
+    1  Pixel    TGPUSkinVertexFactorytrue            TBasePassPSFPrecomputedVolumetricLightmapLightingPolicySkylight
+    2  Vertex   TGPUSkinVertexFactorytrue            TShadowDepthVSForGSVertexShadowDepth_PerspectiveCorrecttrue
+    3  Pixel    TGPUSkinVertexFactorytrue            TShadowDepthPSPixelShadowDepth_NonPerspectiveCorrecttrue
+    4  Vertex   TGPUSkinVertexFactorytrue            TBasePassVSFPrecomputedVolumetricLightmapLightingPolicy
+    5  Pixel    TGPUSkinVertexFactorytrue            TBasePassPSFPrecomputedVolumetricLightmapLightingPolicy
+    6  Vertex   TGPUSkinVertexFactorytrue            TShadowDepthVSVertexShadowDepth_PerspectiveCorrecttrue
+    7  Pixel    TGPUSkinVertexFactorytrue            TBasePassPSFCachedVolumeIndirectLightingPolicySkylight
+    8  Pixel    TGPUSkinVertexFactorytrue            TShadowDepthPSPixelShadowDepth_PerspectiveCorrecttrue
+    9  Pixel    TGPUSkinVertexFactorytrue            TBasePassPSFCachedPointIndirectLightingPolicySkylight
+   10  Vertex   TGPUSkinVertexFactorytrue            TShadowDepthVSForGSVertexShadowDepth_OutputDepthtrue
+   11  Pixel    TGPUSkinVertexFactorytrue            TShadowDepthPSPixelShadowDepth_OnePassPointLighttrue
+   12  Vertex   TGPUSkinVertexFactorytrue            TShadowDepthVSVertexShadowDepth_OutputDepthtrue
+   13  Vertex   TGPUSkinVertexFactorytrue            TBasePassVSFCachedVolumeIndirectLightingPolicy
+   14  Pixel    TGPUSkinVertexFactorytrue            TBasePassPSFCachedVolumeIndirectLightingPolicy
+   15  Vertex   TGPUSkinVertexFactorytrue            TBasePassVSFCachedPointIndirectLightingPolicy
+   16  Pixel    TGPUSkinVertexFactorytrue            TBasePassPSFCachedPointIndirectLightingPolicy
+   17  Pixel    TGPUSkinVertexFactorytrue            TBasePassPSFNoLightMapPolicySkylight
+   18  Vertex   TGPUSkinVertexFactorytrue            TBasePassVSFNoLightMapPolicy
+   19  Pixel    TGPUSkinVertexFactorytrue            TBasePassPSFNoLightMapPolicy
+   20  Pixel    TGPUSkinVertexFactoryfalse           TBasePassPSFPrecomputedVolumetricLightmapLightingPolicySkylight
+   21  Vertex   TGPUSkinVertexFactoryfalse           TShadowDepthVSForGSVertexShadowDepth_PerspectiveCorrecttrue
+   22  Pixel    TGPUSkinVertexFactoryfalse           TShadowDepthPSPixelShadowDepth_NonPerspectiveCorrecttrue
+   23  Vertex   TGPUSkinVertexFactoryfalse           TBasePassVSFPrecomputedVolumetricLightmapLightingPolicy
+   24  Pixel    TGPUSkinVertexFactoryfalse           TBasePassPSFPrecomputedVolumetricLightmapLightingPolicy
+   25  Vertex   TGPUSkinVertexFactoryfalse           TShadowDepthVSVertexShadowDepth_PerspectiveCorrecttrue
+   26  Pixel    TGPUSkinVertexFactoryfalse           TBasePassPSFCachedVolumeIndirectLightingPolicySkylight
+   27  Pixel    TGPUSkinVertexFactoryfalse           TShadowDepthPSPixelShadowDepth_PerspectiveCorrecttrue
+   28  Pixel    TGPUSkinVertexFactoryfalse           TBasePassPSFCachedPointIndirectLightingPolicySkylight
+   29  Vertex   TGPUSkinVertexFactoryfalse           TShadowDepthVSForGSVertexShadowDepth_OutputDepthtrue
+   30  Pixel    TGPUSkinVertexFactoryfalse           TShadowDepthPSPixelShadowDepth_OnePassPointLighttrue
+   31  Vertex   TGPUSkinVertexFactoryfalse           TShadowDepthVSVertexShadowDepth_OutputDepthtrue
+   32  Vertex   TGPUSkinVertexFactoryfalse           TBasePassVSFCachedVolumeIndirectLightingPolicy
+   33  Pixel    TGPUSkinVertexFactoryfalse           TBasePassPSFCachedVolumeIndirectLightingPolicy
+   34  Vertex   TGPUSkinVertexFactoryfalse           TBasePassVSFCachedPointIndirectLightingPolicy
+   35  Pixel    TGPUSkinVertexFactoryfalse           TBasePassPSFCachedPointIndirectLightingPolicy
+   36  Pixel    TGPUSkinVertexFactoryfalse           TBasePassPSFNoLightMapPolicySkylight
+   37  Vertex   TGPUSkinVertexFactoryfalse           TBasePassVSFNoLightMapPolicy
+   38  Pixel    TGPUSkinVertexFactoryfalse           TBasePassPSFNoLightMapPolicy
+   39  Pixel    TGPUSkinMorphVertexFactorytrue       TBasePassPSFPrecomputedVolumetricLightmapLightingPolicySkylight
+   40  Vertex   TGPUSkinMorphVertexFactorytrue       TShadowDepthVSForGSVertexShadowDepth_PerspectiveCorrecttrue
+   41  Pixel    TGPUSkinMorphVertexFactorytrue       TShadowDepthPSPixelShadowDepth_NonPerspectiveCorrecttrue
+   42  Vertex   TGPUSkinMorphVertexFactorytrue       TBasePassVSFPrecomputedVolumetricLightmapLightingPolicy
+   43  Pixel    TGPUSkinMorphVertexFactorytrue       TBasePassPSFPrecomputedVolumetricLightmapLightingPolicy
+   44  Vertex   TGPUSkinMorphVertexFactorytrue       TShadowDepthVSVertexShadowDepth_PerspectiveCorrecttrue
+   45  Pixel    TGPUSkinMorphVertexFactorytrue       TBasePassPSFCachedVolumeIndirectLightingPolicySkylight
+   46  Pixel    TGPUSkinMorphVertexFactorytrue       TShadowDepthPSPixelShadowDepth_PerspectiveCorrecttrue
+   47  Pixel    TGPUSkinMorphVertexFactorytrue       TBasePassPSFCachedPointIndirectLightingPolicySkylight
+   48  Vertex   TGPUSkinMorphVertexFactorytrue       TShadowDepthVSForGSVertexShadowDepth_OutputDepthtrue
+   49  Pixel    TGPUSkinMorphVertexFactorytrue       TShadowDepthPSPixelShadowDepth_OnePassPointLighttrue
+   50  Vertex   TGPUSkinMorphVertexFactorytrue       TShadowDepthVSVertexShadowDepth_OutputDepthtrue
+   51  Vertex   TGPUSkinMorphVertexFactorytrue       TBasePassVSFCachedVolumeIndirectLightingPolicy
+   52  Pixel    TGPUSkinMorphVertexFactorytrue       TBasePassPSFCachedVolumeIndirectLightingPolicy
+   53  Vertex   TGPUSkinMorphVertexFactorytrue       TBasePassVSFCachedPointIndirectLightingPolicy
+   54  Pixel    TGPUSkinMorphVertexFactorytrue       TBasePassPSFCachedPointIndirectLightingPolicy
+   55  Pixel    TGPUSkinMorphVertexFactorytrue       TBasePassPSFNoLightMapPolicySkylight
+   56  Vertex   TGPUSkinMorphVertexFactorytrue       TBasePassVSFNoLightMapPolicy
+   57  Pixel    TGPUSkinMorphVertexFactorytrue       TBasePassPSFNoLightMapPolicy
+   58  Pixel    TGPUSkinMorphVertexFactoryfalse      TBasePassPSFPrecomputedVolumetricLightmapLightingPolicySkylight
+   59  Vertex   TGPUSkinMorphVertexFactoryfalse      TShadowDepthVSForGSVertexShadowDepth_PerspectiveCorrecttrue
+   60  Pixel    TGPUSkinMorphVertexFactoryfalse      TShadowDepthPSPixelShadowDepth_NonPerspectiveCorrecttrue
+   61  Vertex   TGPUSkinMorphVertexFactoryfalse      TBasePassVSFPrecomputedVolumetricLightmapLightingPolicy
+   62  Pixel    TGPUSkinMorphVertexFactoryfalse      TBasePassPSFPrecomputedVolumetricLightmapLightingPolicy
+   63  Vertex   TGPUSkinMorphVertexFactoryfalse      TShadowDepthVSVertexShadowDepth_PerspectiveCorrecttrue
+   64  Pixel    TGPUSkinMorphVertexFactoryfalse      TBasePassPSFCachedVolumeIndirectLightingPolicySkylight
+   65  Pixel    TGPUSkinMorphVertexFactoryfalse      TShadowDepthPSPixelShadowDepth_PerspectiveCorrecttrue
+   66  Pixel    TGPUSkinMorphVertexFactoryfalse      TBasePassPSFCachedPointIndirectLightingPolicySkylight
+   67  Vertex   TGPUSkinMorphVertexFactoryfalse      TShadowDepthVSForGSVertexShadowDepth_OutputDepthtrue
+   68  Pixel    TGPUSkinMorphVertexFactoryfalse      TShadowDepthPSPixelShadowDepth_OnePassPointLighttrue
+   69  Vertex   TGPUSkinMorphVertexFactoryfalse      TShadowDepthVSVertexShadowDepth_OutputDepthtrue
+   70  Vertex   TGPUSkinMorphVertexFactoryfalse      TBasePassVSFCachedVolumeIndirectLightingPolicy
+   71  Pixel    TGPUSkinMorphVertexFactoryfalse      TBasePassPSFCachedVolumeIndirectLightingPolicy
+   72  Vertex   TGPUSkinMorphVertexFactoryfalse      TBasePassVSFCachedPointIndirectLightingPolicy
+   73  Pixel    TGPUSkinMorphVertexFactoryfalse      TBasePassPSFCachedPointIndirectLightingPolicy
+   74  Pixel    TGPUSkinMorphVertexFactoryfalse      TBasePassPSFNoLightMapPolicySkylight
+   75  Vertex   TGPUSkinMorphVertexFactoryfalse      TBasePassVSFNoLightMapPolicy
+   76  Pixel    TGPUSkinMorphVertexFactoryfalse      TBasePassPSFNoLightMapPolicy
+   77  Pixel    FLocalVertexFactory                  TBasePassPSFPrecomputedVolumetricLightmapLightingPolicySkylight
+   78  Vertex   FLocalVertexFactory                  TShadowDepthVSForGSVertexShadowDepth_PerspectiveCorrecttrue
+   79  Pixel    FLocalVertexFactory                  TBasePassPSTDistanceFieldShadowsAndLightMapPolicyHQSkylight
+   80  Pixel    FLocalVertexFactory                  TShadowDepthPSPixelShadowDepth_NonPerspectiveCorrecttrue
+   81  Vertex   FLocalVertexFactory                  TBasePassVSFPrecomputedVolumetricLightmapLightingPolicy
+   82  Pixel    FLocalVertexFactory                  TBasePassPSFPrecomputedVolumetricLightmapLightingPolicy
+   83  Vertex   FLocalVertexFactory                  TShadowDepthVSVertexShadowDepth_PerspectiveCorrecttrue
+   84  Pixel    FLocalVertexFactory                  TBasePassPSFCachedVolumeIndirectLightingPolicySkylight
+   85  Pixel    FLocalVertexFactory                  TShadowDepthPSPixelShadowDepth_PerspectiveCorrecttrue
+   86  Pixel    FLocalVertexFactory                  TBasePassPSFCachedPointIndirectLightingPolicySkylight
+   87  Vertex   FLocalVertexFactory                  TShadowDepthVSForGSVertexShadowDepth_OutputDepthtrue
+   88  Pixel    FLocalVertexFactory                  TShadowDepthPSPixelShadowDepth_OnePassPointLighttrue
+   89  Vertex   FLocalVertexFactory                  TBasePassVSTDistanceFieldShadowsAndLightMapPolicyHQ
+   90  Pixel    FLocalVertexFactory                  TBasePassPSTDistanceFieldShadowsAndLightMapPolicyHQ
+   91  Vertex   FLocalVertexFactory                  TShadowDepthVSVertexShadowDepth_OutputDepthtrue
+   92  Vertex   FLocalVertexFactory                  TBasePassVSFCachedVolumeIndirectLightingPolicy
+   93  Pixel    FLocalVertexFactory                  TBasePassPSFCachedVolumeIndirectLightingPolicy
+   94  Vertex   FLocalVertexFactory                  TBasePassVSFCachedPointIndirectLightingPolicy
+   95  Pixel    FLocalVertexFactory                  TBasePassPSFCachedPointIndirectLightingPolicy
+   96  Pixel    FLocalVertexFactory                  TBasePassPSTLightMapPolicyHQSkylight
+   97  Pixel    FLocalVertexFactory                  TBasePassPSFNoLightMapPolicySkylight
+   98  Vertex   FLocalVertexFactory                  TBasePassVSTLightMapPolicyHQ
+   99  Vertex   FLocalVertexFactory                  TBasePassVSFNoLightMapPolicy
+  100  Pixel    FLocalVertexFactory                  TBasePassPSTLightMapPolicyHQ
+  101  Pixel    FLocalVertexFactory                  TBasePassPSFNoLightMapPolicy
+  102  Vertex   FLocalVertexFactory                  FConvertToUniformMeshVS
+  103  Geometry FLocalVertexFactory                  FConvertToUniformMeshGS
+
+-- Restored node graph ---------------------------------------------------------
+  Source shader : TBasePassPSFNoLightMapPolicy / TGPUSkinVertexFactorytrue   (lifting bit-exact)
+  Shading model : PreintegratedSkin
+  Nodes         : 264
+  BaseColor                verified (max error 6e-08)
+  Specular                 verified (max error 6e-08)
+  Roughness                verified (max error 0)
+  Normal                   verified (max error 1.2e-07)
+  SubsurfaceColor          verified (max error 0)
+  Opacity                  verified (max error 0)
+  AmbientOcclusion         verified (max error 1.2e-07)
+  Static switches baked in: Enable Crying=True, Enable Texture Adj. on BC=False, Use AO Map=True, Use Roughness Map=True, Use SSValue Map=True, Use Specular Map=True

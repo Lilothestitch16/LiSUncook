@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><title>Graph restored from the compiled shaders of material instance /Game/SirenBaseMaterials/Character/MI_Generic_Eyeglass (parent Material&#x27;/Game/SirenBaseMaterials/Env/MM_Translucent_Eyeglass.MM_Translucent_Eyeglass&#x27;)</title>
+<style>
+body{margin:0;background:#1e1e1e;color:#ddd;font:12px/1.35 Segoe UI,Roboto,Arial,sans-serif;overflow:hidden}
+#hud{position:fixed;left:10px;top:10px;z-index:2;background:#000a;padding:8px 12px;border-radius:6px;max-width:620px;white-space:pre-wrap}
+#hud b{color:#fff;font-size:14px}
+svg{width:100vw;height:100vh;cursor:grab;background:
+ linear-gradient(#262626 1px,transparent 1px) 0 0/16px 16px,linear-gradient(90deg,#262626 1px,#1e1e1e 1px) 0 0/16px 16px}
+.node rect.body{fill:#2b2b2b;stroke:#111;stroke-width:1.5;rx:6}
+.node rect.head{rx:6}
+.node text{fill:#eee;font-size:12px}
+.node text.d{fill:#aaa;font-size:11px}
+.pin{fill:#8fd18f}.wire{fill:none;stroke:#bbb;stroke-width:1.6;opacity:.8}
+.wire:hover{stroke:#ffd54a;stroke-width:3}
+.out rect{fill:#3a2a1a;stroke:#a0703a}
+</style></head><body>
+<div id="hud"><b>Graph restored from the compiled shaders of material instance /Game/SirenBaseMaterials/Character/MI_Generic_Eyeglass (parent Material&#x27;/Game/SirenBaseMaterials/Env/MM_Translucent_Eyeglass.MM_Translucent_Eyeglass&#x27;)</b>
+<span id="notes"></span>
+Drag to pan, scroll to zoom.</div>
+<svg id="s"><g id="vp"></g></svg>
+<script>
+const D={"nodes": [{"id": 0, "x": -720, "y": -420, "label": "Base Color Texture", "detail": ["Texture 2D", "TX_Default_White_D", "Color"], "cls": "TextureSampleParameter2D", "pins": [], "inputs": {}, "outs": {}}, {"id": 1, "x": -720, "y": -100, "label": "Base Color Tint", "detail": ["VectorParameter", "(0, 0.0039, 0.01, 1)"], "cls": "VectorParameter", "pins": [], "inputs": {}, "outs": {}}, {"id": 2, "x": -360, "y": -420, "label": "Multiply", "detail": [], "cls": "Multiply", "pins": ["A", "B"], "inputs": {"A": 0, "B": 1}, "outs": {"A": "RGB", "B": ""}}, {"id": 3, "x": -360, "y": -280, "label": "Metallic Value", "detail": ["ScalarParameter", "= 0"], "cls": "ScalarParameter", "pins": [], "inputs": {}, "outs": {}}, {"id": 4, "x": -720, "y": 130, "label": "Specular Value", "detail": ["ScalarParameter", "= 1"], "cls": "ScalarParameter", "pins": [], "inputs": {}, "outs": {}}, {"id": 5, "x": -3600, "y": -120, "label": "Constant", "detail": ["0.5"], "cls": "Constant", "pins": [], "inputs": {}, "outs": {}}, {"id": 6, "x": -5760, "y": -120, "label": "Constant", "detail": ["0"], "cls": "Constant", "pins": [], "inputs": {}, "outs": {}}, {"id": 7, "x": -6120, "y": -120, "label": "PixelNormalWS", "detail": [], "cls": "PixelNormalWS", "pins": [], "inputs": {}, "outs": {}}, {"id": 8, "x": -6120, "y": 20, "label": "CameraVectorWS", "detail": [], "cls": "CameraVectorWS", "pins": [], "inputs": {}, "outs": {}}, {"id": 9, "x": -5760, "y": 20, "label": "DotProduct", "detail": [], "cls": "DotProduct", "pins": ["A", "B"], "inputs": {"A": 7, "B": 8}, "outs": {"A": "", "B": ""}}, {"id": 10, "x": -5400, "y": -60, "label": "Max", "detail": [], "cls": "Max", "pins": ["A", "B"], "inputs": {"A": 6, "B": 9}, "outs": {"A": "", "B": ""}}, {"id": 11, "x": -5040, "y": -120, "label": "OneMinus", "detail": [], "cls": "OneMinus", "pins": ["Input"], "inputs": {"Input": 10}, "outs": {"Input": ""}}, {"id": 12, "x": -5040, "y": 20, "label": "Spec Fresnel Exp", "detail": ["ScalarParameter", "= 0.4"], "cls": "ScalarParameter", "pins": [], "inputs": {}, "outs": {}}, {"id": 13, "x": -4680, "y": -120, "label": "Power", "detail": [], "cls": "Power", "pins": ["Base", "Exponent"], "inputs": {"Base": 11, "Exponent": 12}, "outs": {"Base": "", "Exponent": ""}}, {"id": 14, "x": -4680, "y": 20, "label": "Constant", "detail": ["0.96"], "cls": "Constant", "pins": [], "inputs": {}, "outs": {}}, {"id": 15, "x": -4320, "y": -120, "label": "Multiply", "detail": [], "cls": "Multiply", "pins": ["A", "B"], "inputs": {"A": 13, "B": 14}, "outs": {"A": "", "B": ""}}, {"id": 16, "x": -4320, "y": 20, "label": "Constant", "detail": ["0.04"], "cls": "Constant", "pins": [], "inputs": {}, "outs": {}}, {"id": 17, "x": -3960, "y": -60, "label": "Add", "detail": [], "cls": "Add", "pins": ["A", "B"], "inputs": {"A": 15, "B": 16}, "outs": {"A": "", "B": ""}}, {"id": 18, "x": -3600, "y": 20, "label": "OneMinus", "detail": [], "cls": "OneMinus", "pins": ["Input"], "inputs": {"Input": 17}, "outs": {"Input": ""}}, {"id": 19, "x": -3240, "y": -60, "label": "If", "detail": [], "cls": "If", "pins": ["A", "B", "AGreaterThanB", "AEqualsB", "ALessThanB"], "inputs": {"A": 17, "B": 5, "AGreaterThanB": 18, "AEqualsB": 18, "ALessThanB": 17}, "outs": {"A": "", "B": "", "AGreaterThanB": "", "AEqualsB": "", "ALessThanB": ""}}, {"id": 20, "x": -2880, "y": -120, "label": "Add", "detail": [], "cls": "Add", "pins": ["A", "B"], "inputs": {"A": 19, "B": 19}, "outs": {"A": "", "B": ""}}, {"id": 21, "x": -2880, "y": 20, "label": "Spec Fresnel Gain", "detail": ["ScalarParameter", "= 5"], "cls": "ScalarParameter", "pins": [], "inputs": {}, "outs": {}}, {"id": 22, "x": -2520, "y": -120, "label": "Power", "detail": [], "cls": "Power", "pins": ["Base", "Exponent"], "inputs": {"Base": 20, "Exponent": 21}, "outs": {"Base": "", "Exponent": ""}}, {"id": 23, "x": -1440, "y": -180, "label": "Multiply", "detail": [], "cls": "Multiply", "pins": ["A", "B"], "inputs": {"A": 5, "B": 22}, "outs": {"A": "", "B": ""}}, {"id": 24, "x": -2520, "y": 20, "label": "Constant", "detail": ["-1"], "cls": "Constant", "pins": [], "inputs": {}, "outs": {}}, {"id": 25, "x": -2160, "y": -60, "label": "Multiply", "detail": [], "cls": "Multiply", "pins": ["A", "B"], "inputs": {"A": 22, "B": 24}, "outs": {"A": "", "B": ""}}, {"id": 26, "x": -1800, "y": -120, "label": "Multiply", "detail": [], "cls": "Multiply", "pins": ["A", "B"], "inputs": {"A": 5, "B": 25}, "outs": {"A": "", "B": ""}}, {"id": 27, "x": -1800, "y": 20, "label": "Constant", "detail": ["1"], "cls": "Constant", "pins": [], "inputs": {}, "outs": {}}, {"id": 28, "x": -1440, "y": -40, "label": "Add", "detail": [], "cls": "Add", "pins": ["A", "B"], "inputs": {"A": 26, "B": 27}, "outs": {"A": "", "B": ""}}, {"id": 29, "x": -1080, "y": -180, "label": "If", "detail": [], "cls": "If", "pins": ["A", "B", "AGreaterThanB", "AEqualsB", "ALessThanB"], "inputs": {"A": 17, "B": 5, "AGreaterThanB": 28, "AEqualsB": 28, "ALessThanB": 23}, "outs": {"A": "", "B": "", "AGreaterThanB": "", "AEqualsB": "", "ALessThanB": ""}}, {"id": 30, "x": -720, "y": 270, "label": "Saturate", "detail": [], "cls": "Saturate", "pins": ["Input"], "inputs": {"Input": 29}, "outs": {"Input": ""}}, {"id": 31, "x": -360, "y": -140, "label": "Multiply", "detail": [], "cls": "Multiply", "pins": ["A", "B"], "inputs": {"A": 4, "B": 30}, "outs": {"A": "", "B": ""}}, {"id": 32, "x": -1440, "y": 100, "label": "Normal Texture", "detail": ["Texture 2D", "TX_Blank_Normal", "Normal"], "cls": "TextureSampleParameter2D", "pins": [], "inputs": {}, "outs": {}}, {"id": 33, "x": -1080, "y": 80, "label": "ComponentMask", "detail": ["RG"], "cls": "ComponentMask", "pins": ["Input"], "inputs": {"Input": 32}, "outs": {"Input": ""}}, {"id": 34, "x": -1080, "y": 220, "label": "Normal Power", "detail": ["ScalarParameter", "= 1"], "cls": "ScalarParameter", "pins": [], "inputs": {}, "outs": {}}, {"id": 35, "x": -720, "y": 410, "label": "Multiply", "detail": [], "cls": "Multiply", "pins": ["A", "B"], "inputs": {"A": 33, "B": 34}, "outs": {"A": "", "B": ""}}, {"id": 36, "x": -360, "y": 0, "label": "AppendVector", "detail": [], "cls": "AppendVector", "pins": ["A", "B"], "inputs": {"A": 35, "B": 32}, "outs": {"A": "", "B": "B"}}, {"id": 37, "x": -360, "y": 140, "label": "Roughness Value", "detail": ["ScalarParameter", "= 0"], "cls": "ScalarParameter", "pins": [], "inputs": {}, "outs": {}}, {"id": 38, "x": -360, "y": 280, "label": "Opacity Value", "detail": ["ScalarParameter", "= 1"], "cls": "ScalarParameter", "pins": [], "inputs": {}, "outs": {}}, {"id": 39, "x": -720, "y": 550, "label": "Emissive Color", "detail": ["VectorParameter", "(0, 0, 0, 1)"], "cls": "VectorParameter", "pins": [], "inputs": {}, "outs": {}}, {"id": 40, "x": -720, "y": 780, "label": "Emissive Power", "detail": ["ScalarParameter", "= 1"], "cls": "ScalarParameter", "pins": [], "inputs": {}, "outs": {}}, {"id": 41, "x": -360, "y": 420, "label": "Multiply", "detail": [], "cls": "Multiply", "pins": ["A", "B"], "inputs": {"A": 39, "B": 40}, "outs": {"A": "", "B": ""}}], "outputs": [{"name": "BaseColor", "src": 2, "out": ""}, {"name": "Metallic", "src": 3, "out": ""}, {"name": "Specular", "src": 31, "out": ""}, {"name": "Normal", "src": 36, "out": ""}, {"name": "Roughness", "src": 37, "out": ""}, {"name": "Opacity", "src": 38, "out": ""}, {"name": "EmissiveColor", "src": 41, "out": ""}], "notes": "Restored by LiS Uncook from TBasePassPSFNoLightMapPolicy (TGPUSkinVertexFactorytrue)\nShading model: DefaultLit (forward / translucent)\nVerified against the compiled shader: BaseColor, Metallic, Specular, Normal, Roughness, Opacity, EmissiveColor\nStatic switches baked into this permutation: Use Metallic Map=False, Use Normal Map=True, Use Roughness Map=False", "constants": {}};
+document.getElementById('notes').textContent='\n'+D.notes+'\n';
+const NS='http://www.w3.org/2000/svg',vp=document.getElementById('vp');
+const W=250,HEAD=22,ROW=18;
+const colors={TextureSample:'#3d5a8a',TextureSampleParameter2D:'#3d5a8a',TextureSampleParameterCube:'#3d5a8a',ScalarParameter:'#4a7a4a',
+ VectorParameter:'#4a7a4a',Custom:'#7a3d6e',Transform:'#6e5a2a',If:'#6e3d3d'};
+function el(t,a,p){const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);(p||vp).appendChild(e);return e}
+const geo={};
+const wires=el('g',{});
+for(const n of D.nodes){
+ const g=el('g',{class:'node',transform:`translate(${n.x},${n.y})`});
+ const rows=Math.max(n.pins.length,1)+n.detail.length;
+ const h=HEAD+8+rows*ROW;
+ el('rect',{class:'body',width:W,height:h},g);
+ el('rect',{class:'head',width:W,height:HEAD,fill:colors[n.cls]||'#555'},g);
+ const t=el('text',{x:8,y:15},g);t.textContent=n.label.length>34?n.label.slice(0,33)+'…':n.label;
+ n.detail.forEach((d,i)=>{const tt=el('text',{class:'d',x:8,y:HEAD+14+i*ROW},g);tt.textContent=d});
+ const off=HEAD+14+n.detail.length*ROW;
+ n.pins.forEach((p,i)=>{el('circle',{class:'pin',cx:0,cy:off+i*ROW-4,r:4},g);
+   const tt=el('text',{class:'d',x:8,y:off+i*ROW},g);tt.textContent=p});
+ el('circle',{class:'pin',cx:W,cy:HEAD/2,r:4,fill:'#fff'},g);
+ geo[n.id]={x:n.x,y:n.y,h,pinY:(i)=>n.y+off+i*ROW-4};
+}
+// output node
+const outX=60,outY=-40*D.outputs.length;
+const og=el('g',{class:'node out',transform:`translate(${outX},${outY})`});
+el('rect',{width:200,height:30+D.outputs.length*ROW},og);
+const ot=el('text',{x:8,y:18},og);ot.textContent='Material outputs';
+D.outputs.forEach((o,i)=>{const t=el('text',{class:'d',x:14,y:40+i*ROW},og);t.textContent=o.name+(o.out?' ← '+o.out:'');
+  el('circle',{class:'pin',cx:0,cy:36+i*ROW,r:4},og)});
+function wire(x1,y1,x2,y2){const dx=Math.max(60,(x2-x1)/2);
+ el('path',{class:'wire',d:`M${x1},${y1} C${x1+dx},${y1} ${x2-dx},${y2} ${x2},${y2}`},wires)}
+function lab(x,y,t){if(!t)return;const e=el('text',{x:x+8,y:y-4,class:'d',fill:'#ffd54a'},wires);e.textContent=t;e.setAttribute('style','fill:#e8c35a;font-size:10px')}
+for(const n of D.nodes){n.pins.forEach((p,i)=>{const s=n.inputs[p];if(s===undefined)return;const a=geo[s];
+ wire(a.x+W,a.y+HEAD/2,n.x,geo[n.id].pinY(i));lab(a.x+W,a.y+HEAD/2,n.outs[p])})}
+D.outputs.forEach((o,i)=>{const a=geo[o.src];if(a){wire(a.x+W,a.y+HEAD/2,outX,outY+36+i*ROW);lab(a.x+W,a.y+HEAD/2,o.out)}});
+D.constants && Object.keys(D.constants).forEach((k,i)=>{const t=el('text',{class:'d',x:outX+14,y:outY+50+(D.outputs.length+i)*ROW});t.textContent=k+' = '+D.constants[k].map(v=>+v.toFixed(4)).join(', ')});
+// pan/zoom
+let minx=1e9,miny=1e9,maxx=-1e9,maxy=-1e9;
+for(const n of D.nodes){const g=geo[n.id];minx=Math.min(minx,g.x);miny=Math.min(miny,g.y);maxx=Math.max(maxx,g.x+W);maxy=Math.max(maxy,g.y+g.h)}
+maxx=Math.max(maxx,outX+220);miny=Math.min(miny,outY);maxy=Math.max(maxy,outY+60+D.outputs.length*ROW);
+let sc=Math.min(1,Math.min((innerWidth-40)/(maxx-minx),(innerHeight-190)/(maxy-miny)));
+let tx=20-minx*sc,ty=170-miny*sc,drag=null;
+function apply(){vp.setAttribute('transform',`translate(${tx},${ty}) scale(${sc})`)}apply();
+const S=document.getElementById('s');
+S.onmousedown=e=>{drag=[e.clientX-tx,e.clientY-ty]};onmouseup=()=>drag=null;
+onmousemove=e=>{if(drag){tx=e.clientX-drag[0];ty=e.clientY-drag[1];apply()}};
+S.onwheel=e=>{e.preventDefault();const f=e.deltaY<0?1.1:1/1.1;tx=e.clientX-(e.clientX-tx)*f;ty=e.clientY-(e.clientY-ty)*f;sc*=f;apply()};
+</script></body></html>

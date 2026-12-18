@@ -1,0 +1,181 @@
+/Game/SirenBaseMaterials/Character/MM_Skin  (Material)
+==============================================================================
+
+Shader map: Compiling MM_Skin: Platform=PCD3D_SM5, Usage=LightingModel=MSM_PreintegratedSkin, BlendMode=BLEND_Opaque, SpecialEngine=0, TwoSided=0, TSNormal=1, Masked=0, Distorted=0, WritesEveryPixel=1, ModifiesMeshPosition=0, Usage={bUsedWithSkeletalMesh,bUsedWithStaticLighting,bUsedWithMorphTargets}, StaticMaterialLayers=
+
+-- Settings ----------------------------------------------------------------
+  ShadingModel                             MSM_PreintegratedSkin
+  bUsedWithSkeletalMesh                    True
+  bUsedWithStaticLighting                  True
+  bUsedWithMorphTargets                    True
+  bCanMaskedBeAssumedOpaque                True
+  SubsurfaceProfile                        SubsurfaceProfile'/Game/SirenBaseMaterials/DefaultProfiles/SSP_Default_Skin.SSP_Default_Skin'
+
+-- Material outputs (wiring that survived cooking) -------------------------
+  Specular                   <- MaterialExpressionMaterialFunctionCall_0 [output 0]
+  Normal                     <- MaterialExpressionMaterialFunctionCall_8 [output 0]
+
+-- Parameters (defaults) ----------------------------------------------------
+  ScalarParameter              "GI Weight"                        group=None         default=1.0
+  VectorParameter              "SelectionColor"                   group=(stripped)   default=(R=0, G=0, B=0, A=1)
+  VectorParameter              "Skin Color Tint"                  group=(stripped)   default=(R=1, G=0.9981, B=0.8834, A=1)
+  ScalarParameter              "Normal Power"                     group=(stripped)   default=1.0
+  ScalarParameter              "Base Color Saturation"            group=(stripped)   default=0.20000000298023224
+  ScalarParameter              "Base Color Brightness"            group=(stripped)   default=0.5
+  ScalarParameter              "Base Color Lighter Power"         group=(stripped)   default=0.800000011920929
+  ScalarParameter              "Base Color Lighter Scale"         group=(stripped)   default=1.2999999523162842
+  ScalarParameter              "Base Color Fresnel Falloff Power" group=(stripped)   default=2.0
+  ScalarParameter              "Specular Weight"                  group=(stripped)   default=0.0
+  ScalarParameter              "Roughness Weight"                 group=(stripped)   default=0.5
+  ScalarParameter              "SSValue"                          group=(stripped)   default=1.0
+  ScalarParameter              "__SubsurfaceProfile"              group=(stripped)   default=1.0
+  ScalarParameter              "AO Weight"                        group=(stripped)   default=1.0
+  TextureParameter             "Normal Texture"                   group=(stripped)   default=None
+  TextureParameter             "Base Color Map"                   group=(stripped)   default=None
+  TextureParameter             "Skin Fresnel Mask"                group=(stripped)   default=None
+
+-- Material uniform buffer (cbuffer 'Material' in the shaders) --------------
+  Material[0]      VectorExpressions[0] = VectorParam("SelectionColor")
+  Material[1]      VectorExpressions[1] = VectorParam("SelectionColor").rgb
+  Material[2]      VectorExpressions[2] = (float3(0.0, 0.0, 0.0) + VectorParam("SelectionColor").rgb)
+  Material[3]      VectorExpressions[3] = VectorParam("Skin Color Tint")
+  Material[4]      VectorExpressions[4] = VectorParam("Skin Color Tint").rgb
+  Material[5].x    ScalarExpressions[0] = ScalarParam("Normal Power")
+  Material[5].y    ScalarExpressions[1] = ScalarParam("Base Color Saturation")
+  Material[5].z    ScalarExpressions[2] = ScalarParam("Base Color Brightness")
+  Material[5].w    ScalarExpressions[3] = ScalarParam("Base Color Lighter Power")
+  Material[6].x    ScalarExpressions[4] = ScalarParam("Base Color Lighter Scale")
+  Material[6].y    ScalarExpressions[5] = ScalarParam("Base Color Fresnel Falloff Power")
+  Material[6].z    ScalarExpressions[6] = ScalarParam("Specular Weight")
+  Material[6].w    ScalarExpressions[7] = ScalarParam("Roughness Weight")
+  Material[7].x    ScalarExpressions[8] = ScalarParam("SSValue")
+  Material[7].y    ScalarExpressions[9] = (1.0 - ScalarParam("SSValue"))
+  Material[7].z    ScalarExpressions[10] = ScalarParam("__SubsurfaceProfile")
+  Material[7].w    ScalarExpressions[11] = ScalarParam("AO Weight")
+
+-- Material textures / samplers (resource index -> member) -----------------
+  res 0   Material.Texture2D_0 (Texture[3] "Normal Texture")
+  res 1   Material.Texture2D_0Sampler (Texture[3] "Normal Texture")
+  res 2   Material.Texture2D_1 (Texture[0] "Base Color Map")
+  res 3   Material.Texture2D_1Sampler (Texture[0] "Base Color Map")
+  res 4   Material.Texture2D_2 (Texture[1] "Skin Fresnel Mask")
+  res 5   Material.Texture2D_2Sampler (Texture[1] "Skin Fresnel Mask")
+  res 6   Material.Wrap_WorldGroupSettings
+  res 7   Material.Clamp_WorldGroupSettings
+
+-- Shaders (resource 0: 104) ----------------------------------------------
+    0  Compute  (material shader)                    FEvaluateSurfelMaterialCS
+    1  Pixel    TGPUSkinVertexFactorytrue            TBasePassPSFPrecomputedVolumetricLightmapLightingPolicySkylight
+    2  Vertex   TGPUSkinVertexFactorytrue            TShadowDepthVSForGSVertexShadowDepth_PerspectiveCorrecttrue
+    3  Pixel    TGPUSkinVertexFactorytrue            TShadowDepthPSPixelShadowDepth_NonPerspectiveCorrecttrue
+    4  Vertex   TGPUSkinVertexFactorytrue            TBasePassVSFPrecomputedVolumetricLightmapLightingPolicy
+    5  Pixel    TGPUSkinVertexFactorytrue            TBasePassPSFPrecomputedVolumetricLightmapLightingPolicy
+    6  Vertex   TGPUSkinVertexFactorytrue            TShadowDepthVSVertexShadowDepth_PerspectiveCorrecttrue
+    7  Pixel    TGPUSkinVertexFactorytrue            TBasePassPSFCachedVolumeIndirectLightingPolicySkylight
+    8  Pixel    TGPUSkinVertexFactorytrue            TShadowDepthPSPixelShadowDepth_PerspectiveCorrecttrue
+    9  Pixel    TGPUSkinVertexFactorytrue            TBasePassPSFCachedPointIndirectLightingPolicySkylight
+   10  Vertex   TGPUSkinVertexFactorytrue            TShadowDepthVSForGSVertexShadowDepth_OutputDepthtrue
+   11  Pixel    TGPUSkinVertexFactorytrue            TShadowDepthPSPixelShadowDepth_OnePassPointLighttrue
+   12  Vertex   TGPUSkinVertexFactorytrue            TShadowDepthVSVertexShadowDepth_OutputDepthtrue
+   13  Vertex   TGPUSkinVertexFactorytrue            TBasePassVSFCachedVolumeIndirectLightingPolicy
+   14  Pixel    TGPUSkinVertexFactorytrue            TBasePassPSFCachedVolumeIndirectLightingPolicy
+   15  Vertex   TGPUSkinVertexFactorytrue            TBasePassVSFCachedPointIndirectLightingPolicy
+   16  Pixel    TGPUSkinVertexFactorytrue            TBasePassPSFCachedPointIndirectLightingPolicy
+   17  Pixel    TGPUSkinVertexFactorytrue            TBasePassPSFNoLightMapPolicySkylight
+   18  Vertex   TGPUSkinVertexFactorytrue            TBasePassVSFNoLightMapPolicy
+   19  Pixel    TGPUSkinVertexFactorytrue            TBasePassPSFNoLightMapPolicy
+   20  Pixel    TGPUSkinVertexFactoryfalse           TBasePassPSFPrecomputedVolumetricLightmapLightingPolicySkylight
+   21  Vertex   TGPUSkinVertexFactoryfalse           TShadowDepthVSForGSVertexShadowDepth_PerspectiveCorrecttrue
+   22  Pixel    TGPUSkinVertexFactoryfalse           TShadowDepthPSPixelShadowDepth_NonPerspectiveCorrecttrue
+   23  Vertex   TGPUSkinVertexFactoryfalse           TBasePassVSFPrecomputedVolumetricLightmapLightingPolicy
+   24  Pixel    TGPUSkinVertexFactoryfalse           TBasePassPSFPrecomputedVolumetricLightmapLightingPolicy
+   25  Vertex   TGPUSkinVertexFactoryfalse           TShadowDepthVSVertexShadowDepth_PerspectiveCorrecttrue
+   26  Pixel    TGPUSkinVertexFactoryfalse           TBasePassPSFCachedVolumeIndirectLightingPolicySkylight
+   27  Pixel    TGPUSkinVertexFactoryfalse           TShadowDepthPSPixelShadowDepth_PerspectiveCorrecttrue
+   28  Pixel    TGPUSkinVertexFactoryfalse           TBasePassPSFCachedPointIndirectLightingPolicySkylight
+   29  Vertex   TGPUSkinVertexFactoryfalse           TShadowDepthVSForGSVertexShadowDepth_OutputDepthtrue
+   30  Pixel    TGPUSkinVertexFactoryfalse           TShadowDepthPSPixelShadowDepth_OnePassPointLighttrue
+   31  Vertex   TGPUSkinVertexFactoryfalse           TShadowDepthVSVertexShadowDepth_OutputDepthtrue
+   32  Vertex   TGPUSkinVertexFactoryfalse           TBasePassVSFCachedVolumeIndirectLightingPolicy
+   33  Pixel    TGPUSkinVertexFactoryfalse           TBasePassPSFCachedVolumeIndirectLightingPolicy
+   34  Vertex   TGPUSkinVertexFactoryfalse           TBasePassVSFCachedPointIndirectLightingPolicy
+   35  Pixel    TGPUSkinVertexFactoryfalse           TBasePassPSFCachedPointIndirectLightingPolicy
+   36  Pixel    TGPUSkinVertexFactoryfalse           TBasePassPSFNoLightMapPolicySkylight
+   37  Vertex   TGPUSkinVertexFactoryfalse           TBasePassVSFNoLightMapPolicy
+   38  Pixel    TGPUSkinVertexFactoryfalse           TBasePassPSFNoLightMapPolicy
+   39  Pixel    TGPUSkinMorphVertexFactorytrue       TBasePassPSFPrecomputedVolumetricLightmapLightingPolicySkylight
+   40  Vertex   TGPUSkinMorphVertexFactorytrue       TShadowDepthVSForGSVertexShadowDepth_PerspectiveCorrecttrue
+   41  Pixel    TGPUSkinMorphVertexFactorytrue       TShadowDepthPSPixelShadowDepth_NonPerspectiveCorrecttrue
+   42  Vertex   TGPUSkinMorphVertexFactorytrue       TBasePassVSFPrecomputedVolumetricLightmapLightingPolicy
+   43  Pixel    TGPUSkinMorphVertexFactorytrue       TBasePassPSFPrecomputedVolumetricLightmapLightingPolicy
+   44  Vertex   TGPUSkinMorphVertexFactorytrue       TShadowDepthVSVertexShadowDepth_PerspectiveCorrecttrue
+   45  Pixel    TGPUSkinMorphVertexFactorytrue       TBasePassPSFCachedVolumeIndirectLightingPolicySkylight
+   46  Pixel    TGPUSkinMorphVertexFactorytrue       TShadowDepthPSPixelShadowDepth_PerspectiveCorrecttrue
+   47  Pixel    TGPUSkinMorphVertexFactorytrue       TBasePassPSFCachedPointIndirectLightingPolicySkylight
+   48  Vertex   TGPUSkinMorphVertexFactorytrue       TShadowDepthVSForGSVertexShadowDepth_OutputDepthtrue
+   49  Pixel    TGPUSkinMorphVertexFactorytrue       TShadowDepthPSPixelShadowDepth_OnePassPointLighttrue
+   50  Vertex   TGPUSkinMorphVertexFactorytrue       TShadowDepthVSVertexShadowDepth_OutputDepthtrue
+   51  Vertex   TGPUSkinMorphVertexFactorytrue       TBasePassVSFCachedVolumeIndirectLightingPolicy
+   52  Pixel    TGPUSkinMorphVertexFactorytrue       TBasePassPSFCachedVolumeIndirectLightingPolicy
+   53  Vertex   TGPUSkinMorphVertexFactorytrue       TBasePassVSFCachedPointIndirectLightingPolicy
+   54  Pixel    TGPUSkinMorphVertexFactorytrue       TBasePassPSFCachedPointIndirectLightingPolicy
+   55  Pixel    TGPUSkinMorphVertexFactorytrue       TBasePassPSFNoLightMapPolicySkylight
+   56  Vertex   TGPUSkinMorphVertexFactorytrue       TBasePassVSFNoLightMapPolicy
+   57  Pixel    TGPUSkinMorphVertexFactorytrue       TBasePassPSFNoLightMapPolicy
+   58  Pixel    TGPUSkinMorphVertexFactoryfalse      TBasePassPSFPrecomputedVolumetricLightmapLightingPolicySkylight
+   59  Vertex   TGPUSkinMorphVertexFactoryfalse      TShadowDepthVSForGSVertexShadowDepth_PerspectiveCorrecttrue
+   60  Pixel    TGPUSkinMorphVertexFactoryfalse      TShadowDepthPSPixelShadowDepth_NonPerspectiveCorrecttrue
+   61  Vertex   TGPUSkinMorphVertexFactoryfalse      TBasePassVSFPrecomputedVolumetricLightmapLightingPolicy
+   62  Pixel    TGPUSkinMorphVertexFactoryfalse      TBasePassPSFPrecomputedVolumetricLightmapLightingPolicy
+   63  Vertex   TGPUSkinMorphVertexFactoryfalse      TShadowDepthVSVertexShadowDepth_PerspectiveCorrecttrue
+   64  Pixel    TGPUSkinMorphVertexFactoryfalse      TBasePassPSFCachedVolumeIndirectLightingPolicySkylight
+   65  Pixel    TGPUSkinMorphVertexFactoryfalse      TShadowDepthPSPixelShadowDepth_PerspectiveCorrecttrue
+   66  Pixel    TGPUSkinMorphVertexFactoryfalse      TBasePassPSFCachedPointIndirectLightingPolicySkylight
+   67  Vertex   TGPUSkinMorphVertexFactoryfalse      TShadowDepthVSForGSVertexShadowDepth_OutputDepthtrue
+   68  Pixel    TGPUSkinMorphVertexFactoryfalse      TShadowDepthPSPixelShadowDepth_OnePassPointLighttrue
+   69  Vertex   TGPUSkinMorphVertexFactoryfalse      TShadowDepthVSVertexShadowDepth_OutputDepthtrue
+   70  Vertex   TGPUSkinMorphVertexFactoryfalse      TBasePassVSFCachedVolumeIndirectLightingPolicy
+   71  Pixel    TGPUSkinMorphVertexFactoryfalse      TBasePassPSFCachedVolumeIndirectLightingPolicy
+   72  Vertex   TGPUSkinMorphVertexFactoryfalse      TBasePassVSFCachedPointIndirectLightingPolicy
+   73  Pixel    TGPUSkinMorphVertexFactoryfalse      TBasePassPSFCachedPointIndirectLightingPolicy
+   74  Pixel    TGPUSkinMorphVertexFactoryfalse      TBasePassPSFNoLightMapPolicySkylight
+   75  Vertex   TGPUSkinMorphVertexFactoryfalse      TBasePassVSFNoLightMapPolicy
+   76  Pixel    TGPUSkinMorphVertexFactoryfalse      TBasePassPSFNoLightMapPolicy
+   77  Pixel    FLocalVertexFactory                  TBasePassPSFPrecomputedVolumetricLightmapLightingPolicySkylight
+   78  Vertex   FLocalVertexFactory                  TShadowDepthVSForGSVertexShadowDepth_PerspectiveCorrecttrue
+   79  Pixel    FLocalVertexFactory                  TBasePassPSTDistanceFieldShadowsAndLightMapPolicyHQSkylight
+   80  Pixel    FLocalVertexFactory                  TShadowDepthPSPixelShadowDepth_NonPerspectiveCorrecttrue
+   81  Vertex   FLocalVertexFactory                  TBasePassVSFPrecomputedVolumetricLightmapLightingPolicy
+   82  Pixel    FLocalVertexFactory                  TBasePassPSFPrecomputedVolumetricLightmapLightingPolicy
+   83  Vertex   FLocalVertexFactory                  TShadowDepthVSVertexShadowDepth_PerspectiveCorrecttrue
+   84  Pixel    FLocalVertexFactory                  TBasePassPSFCachedVolumeIndirectLightingPolicySkylight
+   85  Pixel    FLocalVertexFactory                  TShadowDepthPSPixelShadowDepth_PerspectiveCorrecttrue
+   86  Pixel    FLocalVertexFactory                  TBasePassPSFCachedPointIndirectLightingPolicySkylight
+   87  Vertex   FLocalVertexFactory                  TShadowDepthVSForGSVertexShadowDepth_OutputDepthtrue
+   88  Pixel    FLocalVertexFactory                  TShadowDepthPSPixelShadowDepth_OnePassPointLighttrue
+   89  Vertex   FLocalVertexFactory                  TBasePassVSTDistanceFieldShadowsAndLightMapPolicyHQ
+   90  Pixel    FLocalVertexFactory                  TBasePassPSTDistanceFieldShadowsAndLightMapPolicyHQ
+   91  Vertex   FLocalVertexFactory                  TShadowDepthVSVertexShadowDepth_OutputDepthtrue
+   92  Vertex   FLocalVertexFactory                  TBasePassVSFCachedVolumeIndirectLightingPolicy
+   93  Pixel    FLocalVertexFactory                  TBasePassPSFCachedVolumeIndirectLightingPolicy
+   94  Vertex   FLocalVertexFactory                  TBasePassVSFCachedPointIndirectLightingPolicy
+   95  Pixel    FLocalVertexFactory                  TBasePassPSFCachedPointIndirectLightingPolicy
+   96  Pixel    FLocalVertexFactory                  TBasePassPSTLightMapPolicyHQSkylight
+   97  Pixel    FLocalVertexFactory                  TBasePassPSFNoLightMapPolicySkylight
+   98  Vertex   FLocalVertexFactory                  TBasePassVSTLightMapPolicyHQ
+   99  Vertex   FLocalVertexFactory                  TBasePassVSFNoLightMapPolicy
+  100  Pixel    FLocalVertexFactory                  TBasePassPSTLightMapPolicyHQ
+  101  Pixel    FLocalVertexFactory                  TBasePassPSFNoLightMapPolicy
+  102  Vertex   FLocalVertexFactory                  FConvertToUniformMeshVS
+  103  Geometry FLocalVertexFactory                  FConvertToUniformMeshGS
+
+-- Restored node graph ---------------------------------------------------------
+  Source shader : TBasePassPSFNoLightMapPolicy / TGPUSkinVertexFactorytrue   (lifting bit-exact)
+  Shading model : PreintegratedSkin
+  Nodes         : 39
+  BaseColor                verified (max error 6e-08)
+  Specular                 verified (max error 0)
+  Roughness                verified (max error 0)
+  Normal                   verified (max error 8.9e-08)
+  Opacity                  verified (max error 0)
+  AmbientOcclusion         verified (max error 0)

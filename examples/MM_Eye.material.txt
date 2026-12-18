@@ -1,0 +1,242 @@
+/Game/SirenBaseMaterials/Character/MM_Eye  (Material)
+==============================================================================
+
+Shader map: Compiling MM_Eye: Platform=PCD3D_SM5, Usage=LightingModel=MSM_Eye, BlendMode=BLEND_Opaque, SpecialEngine=0, TwoSided=0, TSNormal=1, Masked=0, Distorted=0, WritesEveryPixel=1, ModifiesMeshPosition=0, Usage={bUsedWithSkeletalMesh,bUsedWithStaticLighting,bUsedWithMorphTargets}, StaticMaterialLayers=
+
+-- Settings ----------------------------------------------------------------
+  ShadingModel                             MSM_Eye
+  bUsedWithSkeletalMesh                    True
+  bUsedWithStaticLighting                  True
+  bUsedWithMorphTargets                    True
+  bCanMaskedBeAssumedOpaque                True
+  SubsurfaceProfile                        SubsurfaceProfile'/Game/SirenBaseMaterials/DefaultProfiles/SSP_Default_Eye.SSP_Default_Eye'
+
+-- Material outputs (wiring that survived cooking) -------------------------
+  Specular                   <- MaterialExpressionReroute_1 [output 0]
+  EmissiveColor              <- MaterialExpressionReroute_43 [output 0]
+
+-- Parameters (defaults) ----------------------------------------------------
+  ScalarParameter              "Iris Caustics"                    group=None         default=0.27674400806427
+  ScalarParameter              "Sclera Shadow Radius"             group=None         default=0.42820999026298523
+  ScalarParameter              "Iris Brightness"                  group=None         default=1.0
+  ScalarParameter              "Eye Redness Radius "              group=None         default=0.3140000104904175
+  ScalarParameter              "Eye Redness Hardness"             group=None         default=0.05999999865889549
+  ScalarParameter              "Iris Radius"                      group=None         default=0.15000000596046448
+  ScalarParameter              "Iris Roughness"                   group=None         default=0.10000000149011612
+  ScalarParameter              "Env. Rotation"                    group=None         default=0.0
+  ScalarParameter              "Sclera Rougness"                  group=None         default=0.10000000149011612
+  ScalarParameter              "Eye Redness Weight"               group=None         default=None
+  ScalarParameter              "Normal UV Scale"                  group=None         default=2.4000000953674316
+  ScalarParameter              "Flatten Normal"                   group=None         default=0.949999988079071
+  ScalarParameter              "Sclera Brightness"                group=None         default=0.8999999761581421
+  ScalarParameter              "Veins Weight"                     group=None         default=1.0
+  ScalarParameter              "Iris Specularity"                 group=None         default=0.30000001192092896
+  ScalarParameter              "Sclera Specularity"               group=None         default=0.30000001192092896
+  ScalarParameter              "Sclera Env. Weight"               group=None         default=0.30000001192092896
+  ScalarParameter              "AO Weight"                        group=None         default=0.6000000238418579
+  ScalarParameter              "Sclera Shadow Hardness"           group=None         default=0.3451330065727234
+  ScalarParameter              "Iris Scale"                       group=None         default=1.0
+  ScalarParameter              "Pupil Scale"                      group=None         default=0.699999988079071
+  ScalarParameter              "Iris Env. Weight"                 group=None         default=0.30000001192092896
+  ScalarParameter              "Iris Depth"                       group=None         default=1.2000000476837158
+  ScalarParameter              "Limbus Falloff"                   group=None         default=8.0
+  ScalarParameter              "Limbus Scale"                     group=None         default=2.1500000953674316
+  StaticSwitchParameter        "Use Secondary Environment"        group=None         default=True
+  StaticSwitchParameter        "Enable Eye Redness"               group=None         default=None
+  TextureSampleParameter2D     "Sclera Base Color Map"            group=Sclera       default=Texture2D'/Game/SirenBaseMaterials/DefaultTextures/TX_DefaultEye_Sclera_BC.TX_DefaultEye_Sclera_BC'
+  TextureSampleParameter2D     "Iris Base Color Map"              group=Iris         default=Texture2D'/Game/SirenBaseMaterials/DefaultTextures/TX_DefaultEye_Iris_BC.TX_DefaultEye_Iris_BC'
+  TextureSampleParameter2D     "Normal Map"                       group=Secondary Environment default=Texture2D'/Game/SirenBaseMaterials/DefaultTextures/TX_DefaultEye_Wet_N.TX_DefaultEye_Wet_N'
+  TextureSampleParameterCube   "Env. Map"                         group=Secondary Environment default=TextureCube'/Game/SirenBaseMaterials/DefaultTextures/TX_FX_EyeHighlights_SixPoint_ENV.TX_FX_EyeHighlights_SixPoint_ENV'
+  VectorParameter              "Env. Rotation Axis"               group=None         default=(R=0, G=0, B=1, A=1)
+  VectorParameter              "Sclera Color"                     group=None         default=(R=1, G=1, B=1, A=0)
+  VectorParameter              "Sclera Shadow Color"              group=None         default=(R=0.23, G=0.08304, B=0.03191, A=1)
+  VectorParameter              "Eye Redness Color"                group=None         default=(R=0.4688, G=0.0209, B=0, A=1)
+  VectorParameter              "SelectionColor"                   group=(stripped)   default=(R=0, G=0, B=0, A=1)
+  ScalarParameter              "__SubsurfaceProfile"              group=(stripped)   default=1.0
+
+-- Material uniform buffer (cbuffer 'Material' in the shaders) --------------
+  Material[0]      VectorExpressions[0] = VectorParam("SelectionColor")
+  Material[1]      VectorExpressions[1] = VectorParam("Env. Rotation Axis")
+  Material[2]      VectorExpressions[2] = VectorParam("Env. Rotation Axis").rgb
+  Material[3]      VectorExpressions[3] = (VectorParam("Env. Rotation Axis").rgb / sqrt(dot(VectorParam("Env. Rotation Axis").rgb, VectorParam("Env. Rotation Axis").rgb)))
+  Material[4]      VectorExpressions[4] = VectorParam("SelectionColor").rgb
+  Material[5]      VectorExpressions[5] = VectorParam("Sclera Shadow Color")
+  Material[6]      VectorExpressions[6] = VectorParam("Sclera Shadow Color").rgb
+  Material[7]      VectorExpressions[7] = VectorParam("Sclera Color")
+  Material[8]      VectorExpressions[8] = VectorParam("Sclera Color").rgb
+  Material[9]      VectorExpressions[9] = float4(((ScalarParam("Iris Radius") * ScalarParam("Iris Scale")) + 0.5), 0.5)
+  Material[10]      VectorExpressions[10] = (ScalarParam("Iris Radius") * float2(-1.0, 1.0))
+  Material[11].x    ScalarExpressions[0] = ScalarParam("Env. Rotation")
+  Material[11].y    ScalarExpressions[1] = (ScalarParam("Env. Rotation") / 360.0)
+  Material[11].z    ScalarExpressions[2] = ((ScalarParam("Env. Rotation") / 360.0) * 6.28319)
+  Material[11].w    ScalarExpressions[3] = dot(VectorParam("Env. Rotation Axis").rgb, VectorParam("Env. Rotation Axis").rgb)
+  Material[12].x    ScalarExpressions[4] = sqrt(dot(VectorParam("Env. Rotation Axis").rgb, VectorParam("Env. Rotation Axis").rgb))
+  Material[12].y    ScalarExpressions[5] = ScalarParam("Normal UV Scale")
+  Material[12].z    ScalarExpressions[6] = (0.5 / ScalarParam("Normal UV Scale"))
+  Material[12].w    ScalarExpressions[7] = ScalarParam("Iris Scale")
+  Material[13].x    ScalarExpressions[8] = (0.5 / ScalarParam("Iris Scale"))
+  Material[13].y    ScalarExpressions[9] = ScalarParam("Iris Radius")
+  Material[13].z    ScalarExpressions[10] = ScalarParam("Flatten Normal")
+  Material[13].w    ScalarExpressions[11] = ScalarParam("Iris Env. Weight")
+  Material[14].x    ScalarExpressions[12] = ScalarParam("Sclera Env. Weight")
+  Material[14].y    ScalarExpressions[13] = ScalarParam("Sclera Shadow Radius")
+  Material[14].z    ScalarExpressions[14] = max(1e-05, ScalarParam("Sclera Shadow Radius"))
+  Material[14].w    ScalarExpressions[15] = (1.0 / max(1e-05, ScalarParam("Sclera Shadow Radius")))
+  Material[15].x    ScalarExpressions[16] = ScalarParam("Sclera Shadow Hardness")
+  Material[15].y    ScalarExpressions[17] = (1.0 - ScalarParam("Sclera Shadow Hardness"))
+  Material[15].z    ScalarExpressions[18] = max((1.0 - ScalarParam("Sclera Shadow Hardness")), 1e-05)
+  Material[15].w    ScalarExpressions[19] = (1.0 / max((1.0 - ScalarParam("Sclera Shadow Hardness")), 1e-05))
+  Material[16].x    ScalarExpressions[20] = ScalarParam("Veins Weight")
+  Material[16].y    ScalarExpressions[21] = ScalarParam("Sclera Brightness")
+  Material[16].z    ScalarExpressions[22] = (ScalarParam("Iris Radius") * ScalarParam("Iris Scale"))
+  Material[16].w    ScalarExpressions[23] = ((ScalarParam("Iris Radius") * ScalarParam("Iris Scale")) + 0.5)
+  Material[17].x    ScalarExpressions[24] = ScalarParam("Iris Depth")
+  Material[17].y    ScalarExpressions[25] = (ScalarParam("Iris Radius") * 2.0)
+  Material[17].z    ScalarExpressions[26] = (1.0 / (ScalarParam("Iris Radius") * 2.0))
+  Material[17].w    ScalarExpressions[27] = ScalarParam("Pupil Scale")
+  Material[18].x    ScalarExpressions[28] = ScalarParam("Iris Brightness")
+  Material[18].y    ScalarExpressions[29] = ScalarParam("Limbus Scale")
+  Material[18].z    ScalarExpressions[30] = ScalarParam("Limbus Falloff")
+  Material[18].w    ScalarExpressions[31] = ScalarParam("Iris Specularity")
+  Material[19].x    ScalarExpressions[32] = ScalarParam("Sclera Specularity")
+  Material[19].y    ScalarExpressions[33] = ScalarParam("Iris Roughness")
+  Material[19].z    ScalarExpressions[34] = ScalarParam("Sclera Rougness")
+  Material[19].w    ScalarExpressions[35] = ScalarParam("__SubsurfaceProfile")
+  Material[20].x    ScalarExpressions[36] = ScalarParam("Iris Caustics")
+  Material[20].y    ScalarExpressions[37] = ScalarParam("AO Weight")
+
+-- Material textures / samplers (resource index -> member) -----------------
+  res 0   Material.Texture2D_0 (Texture[6] "Normal Map")
+  res 1   Material.Texture2D_0Sampler (Texture[6] "Normal Map")
+  res 2   Material.Texture2D_1 (Texture[4] "Sclera Base Color Map")
+  res 3   Material.Texture2D_1Sampler (Texture[4] "Sclera Base Color Map")
+  res 4   Material.Texture2D_2 (Texture[3])
+  res 5   Material.Texture2D_2Sampler (Texture[3])
+  res 6   Material.Texture2D_3 (Texture[2])
+  res 7   Material.Texture2D_3Sampler (Texture[2])
+  res 8   Material.Texture2D_4 (Texture[1] "Iris Base Color Map")
+  res 9   Material.Texture2D_4Sampler (Texture[1] "Iris Base Color Map")
+  res 10  Material.TextureCube_0 (Texture[5] "Env. Map")
+  res 11  Material.TextureCube_0Sampler (Texture[5] "Env. Map")
+  res 12  Material.Wrap_WorldGroupSettings
+  res 13  Material.Clamp_WorldGroupSettings
+
+-- Shaders (resource 0: 104) ----------------------------------------------
+    0  Compute  (material shader)                    TBasePassVSFCachedPointIndirectLightingPolicy
+    1  Pixel    TGPUSkinVertexFactorytrue            TBasePassPSFPrecomputedVolumetricLightmapLightingPolicySkylight
+    2  Vertex   TGPUSkinVertexFactorytrue            TShadowDepthVSForGSVertexShadowDepth_PerspectiveCorrecttrue
+    3  Pixel    TGPUSkinVertexFactorytrue            TShadowDepthPSPixelShadowDepth_NonPerspectiveCorrecttrue
+    4  Vertex   TGPUSkinVertexFactorytrue            TBasePassVSFPrecomputedVolumetricLightmapLightingPolicy
+    5  Pixel    TGPUSkinVertexFactorytrue            TBasePassPSFPrecomputedVolumetricLightmapLightingPolicy
+    6  Vertex   TGPUSkinVertexFactorytrue            TShadowDepthVSVertexShadowDepth_PerspectiveCorrecttrue
+    7  Pixel    TGPUSkinVertexFactorytrue            TBasePassPSFCachedVolumeIndirectLightingPolicySkylight
+    8  Pixel    TGPUSkinVertexFactorytrue            TShadowDepthPSPixelShadowDepth_PerspectiveCorrecttrue
+    9  Pixel    TGPUSkinVertexFactorytrue            TBasePassPSFCachedPointIndirectLightingPolicySkylight
+   10  Vertex   TGPUSkinVertexFactorytrue            TShadowDepthVSForGSVertexShadowDepth_OutputDepthtrue
+   11  Pixel    TGPUSkinVertexFactorytrue            TShadowDepthPSPixelShadowDepth_OnePassPointLighttrue
+   12  Vertex   TGPUSkinVertexFactorytrue            TShadowDepthVSVertexShadowDepth_OutputDepthtrue
+   13  Vertex   TGPUSkinVertexFactorytrue            TBasePassVSFCachedVolumeIndirectLightingPolicy
+   14  Pixel    TGPUSkinVertexFactorytrue            TBasePassPSFCachedVolumeIndirectLightingPolicy
+   15  Vertex   TGPUSkinVertexFactorytrue            TBasePassVSFCachedPointIndirectLightingPolicy
+   16  Pixel    TGPUSkinVertexFactorytrue            TBasePassPSFCachedPointIndirectLightingPolicy
+   17  Pixel    TGPUSkinVertexFactorytrue            TBasePassPSFNoLightMapPolicySkylight
+   18  Vertex   TGPUSkinVertexFactorytrue            TBasePassVSFNoLightMapPolicy
+   19  Pixel    TGPUSkinVertexFactorytrue            TBasePassPSFNoLightMapPolicy
+   20  Pixel    TGPUSkinVertexFactoryfalse           TBasePassPSFPrecomputedVolumetricLightmapLightingPolicySkylight
+   21  Vertex   TGPUSkinVertexFactoryfalse           TShadowDepthVSForGSVertexShadowDepth_PerspectiveCorrecttrue
+   22  Pixel    TGPUSkinVertexFactoryfalse           TShadowDepthPSPixelShadowDepth_NonPerspectiveCorrecttrue
+   23  Vertex   TGPUSkinVertexFactoryfalse           TBasePassVSFPrecomputedVolumetricLightmapLightingPolicy
+   24  Pixel    TGPUSkinVertexFactoryfalse           TBasePassPSFPrecomputedVolumetricLightmapLightingPolicy
+   25  Vertex   TGPUSkinVertexFactoryfalse           TShadowDepthVSVertexShadowDepth_PerspectiveCorrecttrue
+   26  Pixel    TGPUSkinVertexFactoryfalse           TBasePassPSFCachedVolumeIndirectLightingPolicySkylight
+   27  Pixel    TGPUSkinVertexFactoryfalse           TShadowDepthPSPixelShadowDepth_PerspectiveCorrecttrue
+   28  Pixel    TGPUSkinVertexFactoryfalse           TBasePassPSFCachedPointIndirectLightingPolicySkylight
+   29  Vertex   TGPUSkinVertexFactoryfalse           TShadowDepthVSForGSVertexShadowDepth_OutputDepthtrue
+   30  Pixel    TGPUSkinVertexFactoryfalse           TShadowDepthPSPixelShadowDepth_OnePassPointLighttrue
+   31  Vertex   TGPUSkinVertexFactoryfalse           TShadowDepthVSVertexShadowDepth_OutputDepthtrue
+   32  Vertex   TGPUSkinVertexFactoryfalse           TBasePassVSFCachedVolumeIndirectLightingPolicy
+   33  Pixel    TGPUSkinVertexFactoryfalse           TBasePassPSFCachedVolumeIndirectLightingPolicy
+   34  Vertex   TGPUSkinVertexFactoryfalse           TBasePassVSFCachedPointIndirectLightingPolicy
+   35  Pixel    TGPUSkinVertexFactoryfalse           TBasePassPSFCachedPointIndirectLightingPolicy
+   36  Pixel    TGPUSkinVertexFactoryfalse           TBasePassPSFNoLightMapPolicySkylight
+   37  Vertex   TGPUSkinVertexFactoryfalse           TBasePassVSFNoLightMapPolicy
+   38  Pixel    TGPUSkinVertexFactoryfalse           TBasePassPSFNoLightMapPolicy
+   39  Pixel    TGPUSkinMorphVertexFactorytrue       TBasePassPSFPrecomputedVolumetricLightmapLightingPolicySkylight
+   40  Vertex   TGPUSkinMorphVertexFactorytrue       TShadowDepthVSForGSVertexShadowDepth_PerspectiveCorrecttrue
+   41  Pixel    TGPUSkinMorphVertexFactorytrue       TShadowDepthPSPixelShadowDepth_NonPerspectiveCorrecttrue
+   42  Vertex   TGPUSkinMorphVertexFactorytrue       TBasePassVSFPrecomputedVolumetricLightmapLightingPolicy
+   43  Pixel    TGPUSkinMorphVertexFactorytrue       TBasePassPSFPrecomputedVolumetricLightmapLightingPolicy
+   44  Vertex   TGPUSkinMorphVertexFactorytrue       TShadowDepthVSVertexShadowDepth_PerspectiveCorrecttrue
+   45  Pixel    TGPUSkinMorphVertexFactorytrue       TBasePassPSFCachedVolumeIndirectLightingPolicySkylight
+   46  Pixel    TGPUSkinMorphVertexFactorytrue       TShadowDepthPSPixelShadowDepth_PerspectiveCorrecttrue
+   47  Pixel    TGPUSkinMorphVertexFactorytrue       TBasePassPSFCachedPointIndirectLightingPolicySkylight
+   48  Vertex   TGPUSkinMorphVertexFactorytrue       TShadowDepthVSForGSVertexShadowDepth_OutputDepthtrue
+   49  Pixel    TGPUSkinMorphVertexFactorytrue       TShadowDepthPSPixelShadowDepth_OnePassPointLighttrue
+   50  Vertex   TGPUSkinMorphVertexFactorytrue       TShadowDepthVSVertexShadowDepth_OutputDepthtrue
+   51  Vertex   TGPUSkinMorphVertexFactorytrue       TBasePassVSFCachedVolumeIndirectLightingPolicy
+   52  Pixel    TGPUSkinMorphVertexFactorytrue       TBasePassPSFCachedVolumeIndirectLightingPolicy
+   53  Vertex   TGPUSkinMorphVertexFactorytrue       TBasePassVSFCachedPointIndirectLightingPolicy
+   54  Pixel    TGPUSkinMorphVertexFactorytrue       TBasePassPSFCachedPointIndirectLightingPolicy
+   55  Pixel    TGPUSkinMorphVertexFactorytrue       TBasePassPSFNoLightMapPolicySkylight
+   56  Vertex   TGPUSkinMorphVertexFactorytrue       TBasePassVSFNoLightMapPolicy
+   57  Pixel    TGPUSkinMorphVertexFactorytrue       TBasePassPSFNoLightMapPolicy
+   58  Pixel    TGPUSkinMorphVertexFactoryfalse      TBasePassPSFPrecomputedVolumetricLightmapLightingPolicySkylight
+   59  Vertex   TGPUSkinMorphVertexFactoryfalse      TShadowDepthVSForGSVertexShadowDepth_PerspectiveCorrecttrue
+   60  Pixel    TGPUSkinMorphVertexFactoryfalse      TShadowDepthPSPixelShadowDepth_NonPerspectiveCorrecttrue
+   61  Vertex   TGPUSkinMorphVertexFactoryfalse      TBasePassVSFPrecomputedVolumetricLightmapLightingPolicy
+   62  Pixel    TGPUSkinMorphVertexFactoryfalse      TBasePassPSFPrecomputedVolumetricLightmapLightingPolicy
+   63  Vertex   TGPUSkinMorphVertexFactoryfalse      TShadowDepthVSVertexShadowDepth_PerspectiveCorrecttrue
+   64  Pixel    TGPUSkinMorphVertexFactoryfalse      TBasePassPSFCachedVolumeIndirectLightingPolicySkylight
+   65  Pixel    TGPUSkinMorphVertexFactoryfalse      TShadowDepthPSPixelShadowDepth_PerspectiveCorrecttrue
+   66  Pixel    TGPUSkinMorphVertexFactoryfalse      TBasePassPSFCachedPointIndirectLightingPolicySkylight
+   67  Vertex   TGPUSkinMorphVertexFactoryfalse      TShadowDepthVSForGSVertexShadowDepth_OutputDepthtrue
+   68  Pixel    TGPUSkinMorphVertexFactoryfalse      TShadowDepthPSPixelShadowDepth_OnePassPointLighttrue
+   69  Vertex   TGPUSkinMorphVertexFactoryfalse      TShadowDepthVSVertexShadowDepth_OutputDepthtrue
+   70  Vertex   TGPUSkinMorphVertexFactoryfalse      TBasePassVSFCachedVolumeIndirectLightingPolicy
+   71  Pixel    TGPUSkinMorphVertexFactoryfalse      TBasePassPSFCachedVolumeIndirectLightingPolicy
+   72  Vertex   TGPUSkinMorphVertexFactoryfalse      TBasePassVSFCachedPointIndirectLightingPolicy
+   73  Pixel    TGPUSkinMorphVertexFactoryfalse      TBasePassPSFCachedPointIndirectLightingPolicy
+   74  Pixel    TGPUSkinMorphVertexFactoryfalse      TBasePassPSFNoLightMapPolicySkylight
+   75  Vertex   TGPUSkinMorphVertexFactoryfalse      TBasePassVSFNoLightMapPolicy
+   76  Pixel    TGPUSkinMorphVertexFactoryfalse      TBasePassPSFNoLightMapPolicy
+   77  Pixel    FLocalVertexFactory                  TBasePassPSFPrecomputedVolumetricLightmapLightingPolicySkylight
+   78  Vertex   FLocalVertexFactory                  TShadowDepthVSForGSVertexShadowDepth_PerspectiveCorrecttrue
+   79  Pixel    FLocalVertexFactory                  TBasePassPSTDistanceFieldShadowsAndLightMapPolicyHQSkylight
+   80  Pixel    FLocalVertexFactory                  TShadowDepthPSPixelShadowDepth_NonPerspectiveCorrecttrue
+   81  Vertex   FLocalVertexFactory                  TBasePassVSFPrecomputedVolumetricLightmapLightingPolicy
+   82  Pixel    FLocalVertexFactory                  TBasePassPSFPrecomputedVolumetricLightmapLightingPolicy
+   83  Vertex   FLocalVertexFactory                  TShadowDepthVSVertexShadowDepth_PerspectiveCorrecttrue
+   84  Pixel    FLocalVertexFactory                  TBasePassPSFCachedVolumeIndirectLightingPolicySkylight
+   85  Pixel    FLocalVertexFactory                  TShadowDepthPSPixelShadowDepth_PerspectiveCorrecttrue
+   86  Pixel    FLocalVertexFactory                  TBasePassPSFCachedPointIndirectLightingPolicySkylight
+   87  Vertex   FLocalVertexFactory                  TShadowDepthVSForGSVertexShadowDepth_OutputDepthtrue
+   88  Pixel    FLocalVertexFactory                  TShadowDepthPSPixelShadowDepth_OnePassPointLighttrue
+   89  Vertex   FLocalVertexFactory                  TBasePassVSTDistanceFieldShadowsAndLightMapPolicyHQ
+   90  Pixel    FLocalVertexFactory                  TBasePassPSTDistanceFieldShadowsAndLightMapPolicyHQ
+   91  Vertex   FLocalVertexFactory                  TShadowDepthVSVertexShadowDepth_OutputDepthtrue
+   92  Vertex   FLocalVertexFactory                  TBasePassVSFCachedVolumeIndirectLightingPolicy
+   93  Pixel    FLocalVertexFactory                  TBasePassPSFCachedVolumeIndirectLightingPolicy
+   94  Vertex   FLocalVertexFactory                  TBasePassVSFCachedPointIndirectLightingPolicy
+   95  Pixel    FLocalVertexFactory                  TBasePassPSFCachedPointIndirectLightingPolicy
+   96  Pixel    FLocalVertexFactory                  TBasePassPSTLightMapPolicyHQSkylight
+   97  Pixel    FLocalVertexFactory                  TBasePassPSFNoLightMapPolicySkylight
+   98  Vertex   FLocalVertexFactory                  TBasePassVSTLightMapPolicyHQ
+   99  Vertex   FLocalVertexFactory                  TBasePassVSFNoLightMapPolicy
+  100  Pixel    FLocalVertexFactory                  TBasePassPSTLightMapPolicyHQ
+  101  Pixel    FLocalVertexFactory                  TBasePassPSFNoLightMapPolicy
+  102  Vertex   FLocalVertexFactory                  FConvertToUniformMeshVS
+  103  Geometry FLocalVertexFactory                  FConvertToUniformMeshGS
+
+-- Restored node graph ---------------------------------------------------------
+  Source shader : TBasePassPSFNoLightMapPolicy / TGPUSkinVertexFactorytrue   (lifting bit-exact)
+  Shading model : Eye
+  Nodes         : 274
+  BaseColor                verified (max error 4.5e-07)
+  Specular                 verified (max error 9.2e-07)
+  Roughness                verified (max error 1.2e-07)
+  EmissiveColor            verified (max error 9.9e-06)
+  CustomData1              verified (max error 0)
+  CustomData0              verified (max error 1.9e-06)
+  ClearCoatBottomNormal    verified (max error 1.7e-07)
+  AmbientOcclusion         verified (max error 0)
+  Static switches baked in: Enable Eye Redness=False, Use Secondary Environment=True
